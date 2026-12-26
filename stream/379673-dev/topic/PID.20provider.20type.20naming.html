@@ -1,0 +1,96 @@
+<html>
+<head><meta charset="utf-8"><title>PID provider type naming · dev · Zulip Chat Archive</title></head>
+<h2>Stream: <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/index.html">dev</a></h2>
+<h3>Topic: <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html">PID provider type naming</a></h3>
+
+<hr>
+
+<base href="https://dataverse.zulipchat.com">
+
+<head><link href="https://gdcc.github.io/zulip-archive/style.css" rel="stylesheet"></head>
+
+<a name="650759394"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650759394" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mahendra Paipuri <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650759394">(Dec 16 2026 at 15:03)</a>:</h4>
+<p>Hello, I noticed that only fake DOI provider type has UPPER case <a href="https://github.com/IQSS/dataverse/blob/219817f8bba66c23b978c5bcb029889913338ae2/src/main/java/edu/harvard/iq/dataverse/pidproviders/doi/fake/FakeDOIProvider.java#L13">name</a> where as rest of them are all lower case. When we get PID providers from JVM options, we are checking the type without <a href="https://github.com/IQSS/dataverse/blob/219817f8bba66c23b978c5bcb029889913338ae2/src/main/java/edu/harvard/iq/dataverse/pidproviders/PidProviderFactoryBean.java#L133">any normalization</a> so when we provide type as <code>fake</code> instead of <code>FAKE</code>, the deployment fails. I understand it is only for testing purposes not having real implications on production deployments, but is it an intentional choice? Took a while to figure out why things were failing in my dev env!!</p>
+
+
+
+<a name="650761854"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650761854" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Philip Durbin 🚀 <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650761854">(Dec 16 2026 at 15:09)</a>:</h4>
+<p>Yeah, I made FAKE that way so it would be SHOUTING that it's FAKE! <span aria-label="sweat smile" class="emoji emoji-1f605" role="img" title="sweat smile">:sweat_smile:</span></p>
+
+
+
+<a name="650762502"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650762502" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Philip Durbin 🚀 <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650762502">(Dec 16 2026 at 15:10)</a>:</h4>
+<p>Honestly, I was thinking about removing FAKE entirely and switching to Permalinks by default. What do you think? And would that solve your problem?</p>
+
+
+
+<a name="650764551"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650764551" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mahendra Paipuri <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650764551">(Dec 16 2026 at 15:16)</a>:</h4>
+<p>Cheers <span class="user-mention" data-user-id="598112">@Philip Durbin 🚀</span> for quite response. Honestly, it is not a problem for me! Yeah, permalinks will be more intuitive as they are easily distinguishable unlike fake DOI. Until we remove FAKE DOI, we can maybe do a case insensitive comparison of type name to have consistent naming across all types?</p>
+
+
+
+<a name="650764865"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650764865" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Philip Durbin 🚀 <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650764865">(Dec 16 2026 at 15:17)</a>:</h4>
+<p>Sure, maybe. I'm having a little trouble understanding how I would reproduce the problem you're having. Can you please dumb it down for me? <span aria-label="sweat smile" class="emoji emoji-1f605" role="img" title="sweat smile">:sweat_smile:</span></p>
+
+
+
+<a name="650765046"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650765046" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Philip Durbin 🚀 <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650765046">(Dec 16 2026 at 15:17)</a>:</h4>
+<p>I deploy with FAKE all the time and it always seems to work. <span aria-label="thinking" class="emoji emoji-1f914" role="img" title="thinking">:thinking:</span></p>
+
+
+
+<a name="650769065"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650769065" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mahendra Paipuri <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650769065">(Dec 16 2026 at 15:28)</a>:</h4>
+<p>If you use following JVM options, you ll see the issue:</p>
+<div class="codehilite"><pre><span></span><code>-Ddataverse.pid.providers=cdspdc
+-Ddataverse.pid.cdspdc.type=fake
+-Ddataverse.pid.cdspdc.label=Fake
+-Ddataverse.pid.cdspdc.authority=10.21410
+-Ddataverse.pid.cdspdc.shoulder=7E4/
+-Ddataverse.pid.default-provider=cdspdc
+</code></pre></div>
+<p>Notice the option <code>-Ddataverse.pid.cdspdc.type=fake</code>, according to the code, it must be <code>-Ddataverse.pid.cdspdc.type=FAKE</code>!! The deployment fails with "warning" saying "No PID providers found" because fake DOI provider has name set as <code>FAKE</code> and using <code>fake</code> in JVM option does not recognize the provider and hence, skips it!</p>
+
+
+
+<a name="650771500"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650771500" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Philip Durbin 🚀 <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650771500">(Dec 16 2026 at 15:35)</a>:</h4>
+<p>I see. In dev I use this:</p>
+<p><code>-Ddataverse.pid.fake.type=FAKE</code></p>
+<p>Please see <a href="https://github.com/IQSS/dataverse/blob/v6.12.1/docker-compose-dev.yml#L59">https://github.com/IQSS/dataverse/blob/v6.12.1/docker-compose-dev.yml#L59</a></p>
+<p>By the way, in our demo compose file, we use Permalinks! I had forgotten, but I made the switch in <a href="https://github.com/IQSS/dataverse/issues/11108">#11108</a>. Please see <a href="https://github.com/IQSS/dataverse/blob/v6.12.1/docker/compose/demo/compose.yml#L25">https://github.com/IQSS/dataverse/blob/v6.12.1/docker/compose/demo/compose.yml#L25</a></p>
+
+
+
+<a name="650773532"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650773532" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Philip Durbin 🚀 <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650773532">(Dec 16 2026 at 15:40)</a>:</h4>
+<p>Rather than accommodating FAKE, I think I'd rather delete it completely. Would you be ok with using Permalinks instead?</p>
+
+
+
+<a name="650777167"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650777167" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mahendra Paipuri <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650777167">(Dec 16 2026 at 15:49)</a>:</h4>
+<p>Yeah, I can use perma as well!! No issues!!</p>
+
+
+
+<a name="650779037"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650779037" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mahendra Paipuri <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650779037">(Dec 16 2026 at 15:54)</a>:</h4>
+<p>In that case, can we also update the <a href="https://github.com/IQSS/dataverse/blob/219817f8bba66c23b978c5bcb029889913338ae2/scripts/installer/as-setup.sh#L103-L112">as-setup.sh</a> script to replace fake DOI with perma?</p>
+
+
+
+<a name="650779151"></a>
+<h4><a href="https://dataverse.zulipchat.com#narrow/stream/379673-dev/topic/PID%20provider%20type%20naming/near/650779151" class="zl"><img src="https://gdcc.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Philip Durbin 🚀 <a href="https://gdcc.github.io/zulip-archive/stream/379673-dev/topic/PID.20provider.20type.20naming.html#650779151">(Dec 16 2026 at 15:55)</a>:</h4>
+<p>Yep, that would definitely be in scope.</p>
+
+
+
+<hr><p>Last updated: Dec 26 2026 at 15:27 UTC</p>
+</html>
